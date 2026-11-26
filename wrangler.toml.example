@@ -1,0 +1,14 @@
+name = "stronghold-sixdim"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "public"
+
+# 部署步骤：
+# 1. 复制本文件为 wrangler.toml
+# 2. 执行 npx wrangler d1 create stronghold-sixdim-db
+# 3. 将返回的 database_id 填入下方
+# 4. 执行 npx wrangler d1 execute stronghold-sixdim-db --remote --file=./schema.sql
+# 5. 执行 npx wrangler pages deploy public --project-name stronghold-sixdim
+[[d1_databases]]
+binding = "DB"
+database_name = "stronghold-sixdim-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

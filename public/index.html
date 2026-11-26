@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卫戍协议 · 新六维评价与对比平台</title>
+  <link rel="stylesheet" href="/css/style.css?v=9" />
+  <script defer src="/vendor/tesseract/tesseract.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">STRONGHOLD</span>
+        <h1>卫戍协议 · 新六维评估</h1>
+      </div>
+      <div id="baselinePill" class="baseline-pill" title="满 100 份有效样本后自动切换为全服实时分位基准">
+        <span class="dot"></span>
+        <span id="baselineText" class="baseline-full">正在加载全服基准...</span>
+        <span id="baselineShort" class="baseline-short">基准加载中</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Import + Form + Collapsible Formula -->
+    <section>
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-text">1. 截图导入</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="btnGuide" class="btn btn-sm">截图示例</button>
+            <button type="button" id="btnDemo" class="btn btn-sm">示例数据</button>
+          </div>
+        </div>
+        <p class="card-sub">浏览器本地识别，不上传图片，3 张截图顺序不限</p>
+
+        <div id="screenshotGuide" class="guide-box">
+          <div class="guide-note">
+            入口：游戏内 <strong>卫戍协议 → 个人数据</strong> 页面往下滑动，依次横屏截以下 3 屏即可（<strong>顺序任意、不用裁剪、逐张粘贴也可</strong>）。
+          </div>
+          <div class="guide-grid">
+            <div class="guide-item">
+              <svg viewBox="0 0 240 96" class="guide-svg" aria-label="序列数据截图示意">
+                <rect x="2" y="2" width="236" height="92" rx="6" fill="#0d141a" stroke="#263848"/>
+                <rect x="10" y="10" width="220" height="14" rx="2" fill="#182530"/>
+                <text x="16" y="20" fill="#cdd9e5" font-size="9" font-weight="700">① 序列数据</text>
+                <rect x="10" y="30" width="102" height="54" rx="3" fill="#111b22" stroke="#223240"/>
+                <text x="44" y="42" fill="#708294" font-size="8">个人模拟</text>
+                <rect x="118" y="30" width="112" height="54" rx="3" fill="rgba(51,230,184,0.09)" stroke="#33e6b8" stroke-dasharray="3 2"/>
+                <text x="155" y="42" fill="#33e6b8" font-size="8" font-weight="700">联合模拟</text>
+                <text x="128" y="64" fill="#33e6b8" font-size="11" font-weight="800">165  86   3  81</text>
+                <text x="124" y="76" fill="#9fb2c7" font-size="6.5">总模拟 成功  绝境  终极</text>
+              </svg>
+              <span>右侧「联合模拟」4 个数</span>
+            </div>
+            <div class="guide-item">
+              <svg viewBox="0 0 240 96" class="guide-svg" aria-label="社交数据截图示意">
+                <rect x="2" y="2" width="236" height="92" rx="6" fill="#0d141a" stroke="#263848"/>
+                <rect x="10" y="10" width="220" height="14" rx="2" fill="#182530"/>
+                <text x="16" y="20" fill="#cdd9e5" font-size="9" font-weight="700">② 社交数据</text>
+                <rect x="10" y="30" width="84" height="54" rx="3" fill="rgba(51,230,184,0.09)" stroke="#33e6b8" stroke-dasharray="3 2"/>
+                <text x="20" y="43" fill="#9fb2c7" font-size="7">已获奖杯</text>
+                <text x="20" y="55" fill="#33e6b8" font-size="11" font-weight="800">764</text>
+                <text x="20" y="68" fill="#9fb2c7" font-size="7">已获赞</text>
+                <text x="20" y="80" fill="#33e6b8" font-size="11" font-weight="800">241</text>
+                <rect x="102" y="30" width="128" height="54" rx="3" fill="#111b22" stroke="#223240"/>
+                <text x="132" y="60" fill="#5e7184" font-size="8">好友区（自动忽略）</text>
+              </svg>
+              <span>左侧「奖杯与获赞」</span>
+            </div>
+            <div class="guide-item">
+              <svg viewBox="0 0 240 96" class="guide-svg" aria-label="称号一览截图示意">
+                <rect x="2" y="2" width="236" height="92" rx="6" fill="#0d141a" stroke="#263848"/>
+                <polygon points="56,22 86,38 86,68 56,84 26,68 26,38" fill="rgba(51,230,184,0.12)" stroke="#33e6b8" stroke-width="1"/>
+                <text x="40" y="56" fill="#708294" font-size="7.5">旧六维图</text>
+                <rect x="116" y="10" width="114" height="76" rx="3" fill="rgba(51,230,184,0.09)" stroke="#33e6b8" stroke-dasharray="3 2"/>
+                <text x="122" y="21" fill="#33e6b8" font-size="7.5" font-weight="700">③ 称号一览 (6×2)</text>
+                <text x="124" y="33" fill="#33e6b8" font-size="7">坚实 17   不朽 112</text>
+                <text x="124" y="43" fill="#33e6b8" font-size="7">可靠 27   力挽  5</text>
+                <text x="124" y="53" fill="#9fb2c7" font-size="7">... 共 6 行常规称号</text>
+                <line x1="122" y1="59" x2="224" y2="59" stroke="#2c4356" stroke-width="0.8"/>
+                <text x="122" y="69" fill="#33e6b8" font-size="7.5" font-weight="700">特殊称号 (3×2)</text>
+                <text x="124" y="80" fill="#9fb2c7" font-size="7">百花 / 救火 / 幕后...</text>
+              </svg>
+              <span>右侧 12 常规 + 6 特殊称号</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+          <p><strong>点击多选 / 拖入 / Ctrl+V 粘贴</strong> 游戏内 3 张战绩截图</p>
+          <p>① 序列数据 · ② 社交数据 · ③ 称号一览</p>
+          <div class="ocr-tags">
+            <span id="tagSeq" class="ocr-tag">① 序列数据：未导入</span>
+            <span id="tagSoc" class="ocr-tag">② 社交数据：未导入</span>
+            <span id="tagTit" class="ocr-tag">③ 称号一览：未导入</span>
+          </div>
+          <div id="ocrStatus" class="ocr-status"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span class="card-title-text">2. 数据核对与微调</span>
+          <button type="button" id="btnReset" class="btn btn-sm">清空</button>
+        </div>
+
+        <div class="form-grid-2" style="margin-bottom: 10px;">
+          <div class="field">
+            <label for="nickname">展示昵称（仅分享卡用，不入库）</label>
+            <input id="nickname" type="text" maxlength="24" placeholder="匿名博士" />
+          </div>
+          <div class="field">
+            <label for="trophies">已获奖杯（总杯数）</label>
+            <input id="trophies" type="number" min="0" placeholder="764" />
+          </div>
+        </div>
+
+        <div class="form-grid-4" style="margin-bottom: 10px;">
+          <div class="field">
+            <label for="totalGames">总模拟数</label>
+            <input id="totalGames" type="number" min="1" placeholder="165" />
+          </div>
+          <div class="field">
+            <label for="wins">成功卫戍</label>
+            <input id="wins" type="number" min="0" placeholder="86" />
+          </div>
+          <div class="field">
+            <label for="despairClears">绝境突破</label>
+            <input id="despairClears" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="ultimateClears">终极突破</label>
+            <input id="ultimateClears" type="number" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="preview-strip">
+          <span>实时概览：<strong id="livePreview">等待输入...</strong></span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;">
+            已获赞
+            <input id="likes" type="number" min="0" value="0" style="width:68px;background:#0b1117;border:1px solid var(--border);border-radius:5px;padding:3px 6px;color:var(--text);font-size:13px;font-weight:600;" />
+          </label>
+        </div>
+
+        <div id="dimInputs"></div>
+
+        <label class="consent-row">
+          <input id="consentCheck" type="checkbox" checked />
+          <span>同时将<strong>匿名纯数字战绩</strong>贡献至全服基准库（不传图片与昵称；满 100 份自动切实时分位）。</span>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="btnCalc" class="btn btn-primary btn-block">计算新六维</button>
+        </div>
+        <div id="submitHint" class="submit-hint">本次计算将同步匿名贡献 24 项纯数字，重复提交自动覆盖更新</div>
+
+        <div id="formAlert" class="alert"></div>
+      </div>
+
+      <div class="card">
+        <details class="formula-details">
+          <summary>
+            <span class="card-title-text">ⓘ 算法口径与 ★ 爆表说明（点击展开）</span>
+            <span style="font-size:12px;color:var(--muted);">展开 / 收起</span>
+          </summary>
+          <p style="margin:0 0 6px;">1. <strong>分档加权 + 特殊成就补充</strong>：官方六维为跨局累计值，适合看个人投入；本工具按 <code>低档×1 + 高档×2 + 正面特殊×1.5</code> 计有效点数（补充计入 <code>幕后领袖 / 孤胆先锋 / 精挑细选 / 百花齐放</code>，不计入整活项 <code>富贵浮云</code>），尽量兼顾不同流派。</p>
+          <p style="margin:0 0 6px;">2. <strong>场均归一化 + 贝叶斯平滑</strong>：除以总模拟数 N 并引入 15 局先验平滑，减少游玩场次差异与极少场次波动的影响，让不同肝度的玩家更便于横向对比。</p>
+          <p style="margin:0 0 6px;">3. <strong>结合杯数、胜率与高难占比</strong>：综合场均杯数、联合胜率与绝境/终极通关占比给出参考系数 Q，并以全服中位数虚线作为参照；算法仅为社区交流参考，不代表绝对水平判定。</p>
+          <p style="margin:0;">4. <strong>关于 ★ 爆表（&gt; 100）</strong>：单维分数 = 维度相对分 × 含金量系数 Q；当高难表现极强且叠加高含金量时可突破 100 显示金色 <code>★ 爆表</code>，以便高端玩家继续拉开区分度。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Right Column: Sticky Result + Radar + Share -->
+    <section id="resultSection">
+      <div id="resultCard" class="card">
+        <div id="compareBanner" class="compare-banner">
+          <span id="compareBannerText">正在与好友战绩叠加对比</span>
+          <button type="button" id="btnClearCompare" class="btn btn-sm">取消对比</button>
+        </div>
+
+        <div class="hero-score">
+          <div>
+            <div style="font-size:12px;color:var(--muted);">综合硬实力参考分（0~100，中位约 50）</div>
+            <div class="rating-box">
+              <span id="ratingNum" class="rating-num">--</span>
+              <span id="tierBadge" class="tier-badge">等待评估</span>
+            </div>
+            <div id="tagsRow" class="tags-row"></div>
+          </div>
+          <div class="mode-tabs">
+            <button type="button" id="tabComparable" class="btn btn-sm btn-primary">综合可比六维</button>
+            <button type="button" id="tabStyle" class="btn btn-sm">风格偏科图</button>
+          </div>
+        </div>
+
+        <div id="modeExplain" class="mode-explain">
+          <strong>综合可比六维</strong>：结合场均表现与高难含金量（杯数、胜率、高难占比），六边形越大代表高难综合表现越强，虚线(50)为中位参考。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div id="kpiTrophies" class="k-val">--</div><div class="k-lbl">场均杯数</div></div>
+          <div class="kpi"><div id="kpiWinRate" class="k-val">--</div><div class="k-lbl">联合胜率</div></div>
+          <div class="kpi"><div id="kpiHighDiff" class="k-val">--</div><div class="k-lbl">高难通关占比</div></div>
+          <div class="kpi"><div id="kpiQuality" class="k-val">--</div><div class="k-lbl">含金量系数 Q</div></div>
+        </div>
+
+        <div class="radar-wrap">
+          <canvas id="radarCanvas" width="420" height="420"></canvas>
+        </div>
+
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-swatch" style="background:#33e6b8;"></span>当前玩家</span>
+          <span class="legend-item"><span class="legend-swatch" style="border-top:2px dashed #c8d6e5;"></span>全服中位参考 (50)</span>
+          <span id="legendCompare" class="legend-item" style="display:none;"><span class="legend-swatch" style="background:#ff7a59;"></span>好友对比</span>
+        </div>
+
+        <div class="actions" style="justify-content:center;margin-bottom:14px;">
+          <button type="button" id="btnDownload" class="btn btn-primary" disabled>导出分享卡片 PNG</button>
+          <button type="button" id="btnShareLink" class="btn" disabled>复制好友对比链接</button>
+        </div>
+
+        <div id="dimCards" class="dim-cards"></div>
+      </div>
+
+      <div class="card">
+        <details id="historyDetails" class="formula-details">
+          <summary>
+            <span class="card-title-text">我的本地历史记录（<span id="historyCount">0</span> 条）</span>
+            <span style="font-size:12px;color:var(--muted);">仅存本机浏览器 · 展开对比成长</span>
+          </summary>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:12px;color:var(--muted);">每次计算真实战绩自动保存快照，点「叠图对比」可看历史自己 vs 现在自己。</span>
+            <button type="button" id="btnClearHistory" class="btn btn-sm">清空历史</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <div style="color:var(--muted);font-size:12px;">暂无记录，计算一次你的真实战绩后会自动保存。</div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js?v=9"></script>
+</body>
+</html>

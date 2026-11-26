@@ -1,0 +1,20 @@
+{
+  "name": "stronghold-sixdim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "明日方舟·卫戍协议 新六维评价、截图识别与全服对比平台 (Cloudflare Pages + D1)",
+  "scripts": {
+    "dev": "node server-local.mjs",
+    "test": "node --test tests/engine.test.mjs",
+    "test:ocr": "node tests/ocr-real.test.mjs",
+    "cf:dev": "wrangler pages dev public --d1=DB",
+    "cf:deploy": "wrangler pages deploy public"
+  },
+  "dependencies": {
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

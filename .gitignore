@@ -1,0 +1,7 @@
+node_modules/
+.tmp*
+.wrangler/
+.dev.vars
+wrangler.toml
+public/vendor/
+*.log
